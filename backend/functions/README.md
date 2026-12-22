@@ -39,6 +39,18 @@ curl http://127.0.0.1:5001/demo-bloompath/us-central1/healthCheck
 
 Expect HTTP 200 and a JSON object with `status` set to `ok`, the configured `provider` and a fresh UTC `timestamp`. The function reports its own availability without contacting the provider.
 
+## Template validation
+
+Build the functions first so the compiled Zod schema is available, then run the validator from the repository root:
+
+```sh
+cd backend/functions && npm run build
+cd ../..
+node scripts/validate-templates.js
+```
+
+To test another directory of JSON files, pass `--dir <path>`. The script exits non-zero and prints per-file field errors if any JSON file is malformed or fails schema validation.
+
 ## Dependency notes
 
 The npm overrides keep Firebase's database types compatible with Node 20 and select a patched CommonJS version of `uuid` for dependencies that request v9. Revisit them when upgrading Firebase Admin.
