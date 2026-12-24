@@ -25,7 +25,6 @@ class _FeaturePlaceholderPageState extends State<FeaturePlaceholderPage> {
     final textTheme = Theme.of(context).textTheme;
 
     return Scaffold(
-      appBar: AppBar(title: Text(widget.title)),
       body: Center(
         child: Padding(
           padding: const EdgeInsets.all(24),
