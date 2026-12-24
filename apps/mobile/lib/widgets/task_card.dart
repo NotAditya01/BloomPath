@@ -73,8 +73,8 @@ class TaskCard extends StatelessWidget {
     final String statusLabel = showCompleted
         ? 'Completed'
         : showSkipped
-            ? 'Skipped'
-            : 'Pending';
+        ? 'Skipped'
+        : 'Pending';
 
     return Semantics(
       container: true,
@@ -202,8 +202,8 @@ class _ToggleButton extends StatelessWidget {
     final Color outlineColor = isCompleted
         ? fillColor
         : isSkipped
-            ? colorScheme.outline
-            : (isDark ? AppTheme.teal : AppTheme.emerald);
+        ? colorScheme.outline
+        : (isDark ? AppTheme.teal : AppTheme.emerald);
 
     Widget glyph;
     if (isCompleted) {
@@ -228,8 +228,8 @@ class _ToggleButton extends StatelessWidget {
       label: isCompleted
           ? 'Mark task incomplete'
           : isSkipped
-              ? 'Resume skipped task'
-              : 'Mark task complete',
+          ? 'Resume skipped task'
+          : 'Mark task complete',
       child: InkWell(
         key: const Key('task_card_toggle'),
         onTap: onToggle,
@@ -317,9 +317,9 @@ class _MetaItem extends StatelessWidget {
           maxLines: 1,
           overflow: TextOverflow.ellipsis,
           style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                color: color,
-                fontWeight: FontWeight.w500,
-              ),
+            color: color,
+            fontWeight: FontWeight.w500,
+          ),
         ),
       ],
     );

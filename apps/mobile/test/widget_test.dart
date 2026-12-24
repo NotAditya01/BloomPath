@@ -4,8 +4,9 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:bloompath/main.dart';
 
 void main() {
-  testWidgets('5-tab shell renders and preserves state across tab switches',
-      (WidgetTester tester) async {
+  testWidgets('5-tab shell renders and preserves state across tab switches', (
+    WidgetTester tester,
+  ) async {
     await tester.pumpWidget(const ProviderScope(child: BloomPathApp()));
     await tester.pumpAndSettle();
 

@@ -7,9 +7,7 @@ class AuthScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(title: const Text('Sign In')),
-      body: const Center(
-        child: Text('Authentication placeholder'),
-      ),
+      body: const Center(child: Text('Authentication placeholder')),
     );
   }
 }
