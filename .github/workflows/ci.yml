@@ -33,7 +33,7 @@ jobs:
         with:
           channel: stable
           cache: true
-          cache-key: flutter-:os:-:channel:-:version:-:arch:-:hash:
+          cache-key: "flutter-:os:-:channel:-:version:-:arch:-:hash:"
 
       - name: Cache pub dependencies
         uses: actions/cache@v4
