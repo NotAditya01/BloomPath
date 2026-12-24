@@ -5,16 +5,31 @@ import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import 'package:bloompath/core/app_router.dart';
 import 'package:bloompath/core/app_theme.dart';
+import 'package:bloompath/providers/theme_provider.dart';
 
 const bool kUseMockAi = bool.fromEnvironment('USE_MOCK_AI');
 const bool kUseFirebaseEmulator = bool.fromEnvironment('USE_FIREBASE_EMULATOR');
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
+  SharedPreferences? prefs;
+  try {
+    prefs = await SharedPreferences.getInstance();
+  } catch (error) {
+    debugPrint('BloomPath: SharedPreferences init skipped ($error).');
+  }
   await _bootstrapFirebase();
-  runApp(const ProviderScope(child: BloomPathApp()));
+  runApp(
+    ProviderScope(
+      overrides: [
+        if (prefs != null) sharedPreferencesProvider.overrideWithValue(prefs),
+      ],
+      child: const BloomPathApp(),
+    ),
+  );
 }
 
 Future<void> _bootstrapFirebase() async {
@@ -51,12 +66,16 @@ class BloomPathApp extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final router = ref.watch(appRouterProvider);
+    final themeMode = ref.watch(themeModeProvider);
 
     return MaterialApp.router(
       title: 'BloomPath',
       debugShowCheckedModeBanner: false,
       theme: AppTheme.light,
       darkTheme: AppTheme.dark,
+      themeMode: themeMode,
+      themeAnimationDuration: const Duration(milliseconds: 250),
+      themeAnimationCurve: Curves.easeInOut,
       routerConfig: router,
     );
   }
