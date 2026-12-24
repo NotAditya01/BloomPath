@@ -2,10 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:bloompath/core/app_theme.dart';
 
 class StreakPill extends StatelessWidget {
-  const StreakPill({
-    super.key,
-    required this.streakDays,
-  });
+  const StreakPill({super.key, required this.streakDays});
 
   final int streakDays;
 

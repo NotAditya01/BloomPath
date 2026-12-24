@@ -25,20 +25,14 @@ class _FeaturePlaceholderPageState extends State<FeaturePlaceholderPage> {
     final textTheme = Theme.of(context).textTheme;
 
     return Scaffold(
-      appBar: AppBar(
-        title: Text(widget.title),
-      ),
+      appBar: AppBar(title: Text(widget.title)),
       body: Center(
         child: Padding(
           padding: const EdgeInsets.all(24),
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              Icon(
-                widget.icon,
-                size: 56,
-                color: colorScheme.primary,
-              ),
+              Icon(widget.icon, size: 56, color: colorScheme.primary),
               const SizedBox(height: 16),
               Text(
                 widget.title,

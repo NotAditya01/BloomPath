@@ -4,10 +4,7 @@ import 'package:go_router/go_router.dart';
 import 'package:bloompath/providers/navigation_provider.dart';
 
 class AppShell extends ConsumerWidget {
-  const AppShell({
-    super.key,
-    required this.navigationShell,
-  });
+  const AppShell({super.key, required this.navigationShell});
 
   final StatefulNavigationShell navigationShell;
 

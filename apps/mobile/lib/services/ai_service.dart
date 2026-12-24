@@ -13,10 +13,7 @@ abstract class AIService {
     int durationWeeks = 2,
   });
 
-  Future<Task> adaptTask({
-    required Task task,
-    required String reason,
-  });
+  Future<Task> adaptTask({required Task task, required String reason});
 }
 
 /// Offline mock implementation returning realistic, schema-valid Dart models
@@ -54,7 +51,8 @@ class MockAIService implements AIService {
       description:
           'A structured $weeks-week starter pathway tailored to "$cleanedGoal" '
           'with small, repeatable daily actions.',
-      targetAudience: 'Beginners building a sustainable $resolvedCategory habit',
+      targetAudience:
+          'Beginners building a sustainable $resolvedCategory habit',
       estimatedDurationWeeks: weeks,
       safetyDisclaimer:
           'This plan provides general habit guidance and is not medical advice. '
@@ -80,17 +78,16 @@ class MockAIService implements AIService {
   }
 
   @override
-  Future<Task> adaptTask({
-    required Task task,
-    required String reason,
-  }) async {
+  Future<Task> adaptTask({required Task task, required String reason}) async {
     final normalizedReason = reason.trim().toLowerCase();
-    final wantsShorter = normalizedReason.contains('time') ||
+    final wantsShorter =
+        normalizedReason.contains('time') ||
         normalizedReason.contains('busy') ||
         normalizedReason.contains('short') ||
         normalizedReason.contains('quick') ||
         normalizedReason.contains('minute');
-    final wantsEasier = normalizedReason.contains('tired') ||
+    final wantsEasier =
+        normalizedReason.contains('tired') ||
         normalizedReason.contains('hard') ||
         normalizedReason.contains('sore') ||
         normalizedReason.contains('energy') ||
@@ -103,12 +100,14 @@ class MockAIService implements AIService {
     final adaptedDescription = task.easierVariation != null && wantsEasier
         ? 'Adapted for today ($reason): ${task.easierVariation}'
         : wantsShorter
-            ? 'Quick version ($reason): focus on the core step of "${task.title}" '
-                'for $reducedMinutes minutes to keep your streak alive.'
-            : 'Adapted ($reason): ${task.description}';
+        ? 'Quick version ($reason): focus on the core step of "${task.title}" '
+              'for $reducedMinutes minutes to keep your streak alive.'
+        : 'Adapted ($reason): ${task.description}';
 
     return task.copyWith(
-      title: wantsShorter ? '${task.title} (Quick Version)' : '${task.title} (Adapted)',
+      title: wantsShorter
+          ? '${task.title} (Quick Version)'
+          : '${task.title} (Adapted)',
       description: adaptedDescription,
       durationMinutes: (wantsShorter || wantsEasier)
           ? reducedMinutes
@@ -116,9 +115,11 @@ class MockAIService implements AIService {
       isCompleted: false,
       clearCompletedAt: true,
       easierVariation:
-          task.easierVariation ?? 'Do a gentle 3-minute starter version instead.',
+          task.easierVariation ??
+          'Do a gentle 3-minute starter version instead.',
       progressionTip:
-          task.progressionTip ?? 'Return to the full version once your schedule eases.',
+          task.progressionTip ??
+          'Return to the full version once your schedule eases.',
     );
   }
 
@@ -127,7 +128,9 @@ class MockAIService implements AIService {
       return explicitCategory.trim().toLowerCase();
     }
     final lower = goal.toLowerCase();
-    if (lower.contains('sleep') || lower.contains('bed') || lower.contains('circadian')) {
+    if (lower.contains('sleep') ||
+        lower.contains('bed') ||
+        lower.contains('circadian')) {
       return 'sleep';
     }
     if (lower.contains('run') ||
@@ -137,26 +140,36 @@ class MockAIService implements AIService {
         lower.contains('walk')) {
       return 'fitness';
     }
-    if (lower.contains('skin') || lower.contains('acne') || lower.contains('spf')) {
+    if (lower.contains('skin') ||
+        lower.contains('acne') ||
+        lower.contains('spf')) {
       return 'skincare';
     }
-    if (lower.contains('study') || lower.contains('focus') || lower.contains('exam')) {
+    if (lower.contains('study') ||
+        lower.contains('focus') ||
+        lower.contains('exam')) {
       return 'study';
     }
     if (lower.contains('water') || lower.contains('hydrat')) {
       return 'hydration';
     }
-    if (lower.contains('posture') || lower.contains('desk') || lower.contains('neck')) {
+    if (lower.contains('posture') ||
+        lower.contains('desk') ||
+        lower.contains('neck')) {
       return 'ergonomics';
     }
-    if (lower.contains('journal') || lower.contains('breath') || lower.contains('stress')) {
+    if (lower.contains('journal') ||
+        lower.contains('breath') ||
+        lower.contains('stress')) {
       return 'mental';
     }
     return 'wellness';
   }
 
   String _buildTitle(String goal, String category, int weeks) {
-    final trimmed = goal.length > 48 ? '${goal.substring(0, 45).trim()}...' : goal;
+    final trimmed = goal.length > 48
+        ? '${goal.substring(0, 45).trim()}...'
+        : goal;
     return '$weeks-Week ${_capitalize(category)} Plan: $trimmed';
   }
 
@@ -177,7 +190,8 @@ class MockAIService implements AIService {
               frequency: 'daily',
               dayOfWeek: _allDays,
               recommendedTime: '08:00',
-              easierVariation: 'Sit by a bright window for 5 minutes after waking.',
+              easierVariation:
+                  'Sit by a bright window for 5 minutes after waking.',
             ),
             Task(
               taskId: 'mock-sleep-p1-t2',
@@ -204,7 +218,8 @@ class MockAIService implements AIService {
               frequency: 'daily',
               dayOfWeek: _allDays,
               recommendedTime: '22:30',
-              easierVariation: 'Enable night mode and dim brightness 15 minutes before bed.',
+              easierVariation:
+                  'Enable night mode and dim brightness 15 minutes before bed.',
             ),
           ],
         ),
@@ -234,7 +249,8 @@ class MockAIService implements AIService {
             Task(
               taskId: 'mock-fitness-p1-t2',
               title: 'Brisk 15-Minute Walk',
-              description: 'Walk at a conversational pace outdoors or on a treadmill.',
+              description:
+                  'Walk at a conversational pace outdoors or on a treadmill.',
               durationMinutes: 15,
               frequency: 'specific_days',
               dayOfWeek: <String>['Mon', 'Wed', 'Fri'],
@@ -282,7 +298,8 @@ class MockAIService implements AIService {
             frequency: 'daily',
             dayOfWeek: _allDays,
             recommendedTime: '09:00',
-            easierVariation: 'Commit to just 5 minutes to keep the habit chain intact.',
+            easierVariation:
+                'Commit to just 5 minutes to keep the habit chain intact.',
           ),
           Task(
             taskId: 'mock-$category-p1-t2',

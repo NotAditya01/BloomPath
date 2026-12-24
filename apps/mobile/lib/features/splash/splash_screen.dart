@@ -41,12 +41,10 @@ class _SplashScreenState extends State<SplashScreen>
       parent: _controller,
       curve: Curves.easeOutCubic,
     );
-    _scaleAnimation = Tween<double>(begin: 0.92, end: 1.0).animate(
-      CurvedAnimation(
-        parent: _controller,
-        curve: Curves.easeOutBack,
-      ),
-    );
+    _scaleAnimation = Tween<double>(
+      begin: 0.92,
+      end: 1.0,
+    ).animate(CurvedAnimation(parent: _controller, curve: Curves.easeOutBack));
     _controller.forward();
 
     _navigationTimer = Timer(widget.transitionDelay, _handleTransition);
@@ -73,9 +71,7 @@ class _SplashScreenState extends State<SplashScreen>
     final theme = Theme.of(context);
     final isDark = theme.brightness == Brightness.dark;
     final bgTop = isDark ? AppTheme.slate : AppTheme.cream;
-    final bgBottom = isDark
-        ? const Color(0xFF0A2E26)
-        : const Color(0xFFE6F4F1);
+    final bgBottom = isDark ? const Color(0xFF0A2E26) : const Color(0xFFE6F4F1);
     final titleColor = isDark ? Colors.white : AppTheme.emerald;
     final taglineColor = isDark
         ? const Color(0xFFCBD5E1)
@@ -115,10 +111,9 @@ class _SplashScreenState extends State<SplashScreen>
                             borderRadius: BorderRadius.circular(28),
                             boxShadow: [
                               BoxShadow(
-                                color: (isDark
-                                        ? AppTheme.teal
-                                        : AppTheme.emerald)
-                                    .withValues(alpha: 0.18),
+                                color:
+                                    (isDark ? AppTheme.teal : AppTheme.emerald)
+                                        .withValues(alpha: 0.18),
                                 blurRadius: 28,
                                 offset: const Offset(0, 12),
                               ),
@@ -171,10 +166,9 @@ class _SplashScreenState extends State<SplashScreen>
                             borderRadius: BorderRadius.circular(999),
                             child: LinearProgressIndicator(
                               minHeight: 4,
-                              backgroundColor: (isDark
-                                      ? AppTheme.teal
-                                      : AppTheme.emerald)
-                                  .withValues(alpha: 0.16),
+                              backgroundColor:
+                                  (isDark ? AppTheme.teal : AppTheme.emerald)
+                                      .withValues(alpha: 0.16),
                               valueColor: AlwaysStoppedAnimation<Color>(
                                 isDark ? AppTheme.teal : AppTheme.emerald,
                               ),

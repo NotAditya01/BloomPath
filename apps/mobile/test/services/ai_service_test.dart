@@ -79,32 +79,41 @@ void main() {
       easierVariation: 'Sit near a bright window for 5 minutes.',
     );
 
-    test('adapts a task for a short-on-time reason and preserves schema', () async {
-      final adapted = await service.adaptTask(
-        task: sampleTask,
-        reason: 'Only have 5 minutes before class',
-      );
+    test(
+      'adapts a task for a short-on-time reason and preserves schema',
+      () async {
+        final adapted = await service.adaptTask(
+          task: sampleTask,
+          reason: 'Only have 5 minutes before class',
+        );
 
-      expect(adapted.taskId, sampleTask.taskId);
-      expect(adapted.title, contains('Quick Version'));
-      expect(adapted.durationMinutes, lessThan(sampleTask.durationMinutes));
-      expect(adapted.durationMinutes, greaterThan(0));
-      expect(adapted.isCompleted, isFalse);
-      expect(adapted.completedAt, isNull);
-      expect(Task.fromJson(adapted.toJson()), equals(adapted));
-    });
+        expect(adapted.taskId, sampleTask.taskId);
+        expect(adapted.title, contains('Quick Version'));
+        expect(adapted.durationMinutes, lessThan(sampleTask.durationMinutes));
+        expect(adapted.durationMinutes, greaterThan(0));
+        expect(adapted.isCompleted, isFalse);
+        expect(adapted.completedAt, isNull);
+        expect(Task.fromJson(adapted.toJson()), equals(adapted));
+      },
+    );
 
-    test('adapts a task for a low-energy reason using easierVariation', () async {
-      final adapted = await service.adaptTask(
-        task: sampleTask,
-        reason: 'Feeling too tired today',
-      );
+    test(
+      'adapts a task for a low-energy reason using easierVariation',
+      () async {
+        final adapted = await service.adaptTask(
+          task: sampleTask,
+          reason: 'Feeling too tired today',
+        );
 
-      expect(adapted.taskId, sampleTask.taskId);
-      expect(adapted.description, contains(sampleTask.easierVariation!));
-      expect(adapted.durationMinutes, lessThanOrEqualTo(sampleTask.durationMinutes));
-      expect(adapted.isCompleted, isFalse);
-      expect(Task.fromJson(adapted.toJson()), equals(adapted));
-    });
+        expect(adapted.taskId, sampleTask.taskId);
+        expect(adapted.description, contains(sampleTask.easierVariation!));
+        expect(
+          adapted.durationMinutes,
+          lessThanOrEqualTo(sampleTask.durationMinutes),
+        );
+        expect(adapted.isCompleted, isFalse);
+        expect(Task.fromJson(adapted.toJson()), equals(adapted));
+      },
+    );
   });
 }

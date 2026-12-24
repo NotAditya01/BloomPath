@@ -12,5 +12,5 @@ class SelectedTabIndexNotifier extends Notifier<int> {
 
 final selectedTabIndexProvider =
     NotifierProvider<SelectedTabIndexNotifier, int>(
-  SelectedTabIndexNotifier.new,
-);
+      SelectedTabIndexNotifier.new,
+    );

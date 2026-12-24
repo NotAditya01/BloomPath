@@ -18,10 +18,7 @@ void main() {
         body: Center(
           child: SizedBox(
             width: width,
-            child: Padding(
-              padding: const EdgeInsets.all(16),
-              child: child,
-            ),
+            child: Padding(padding: const EdgeInsets.all(16), child: child),
           ),
         ),
       ),
@@ -29,74 +26,81 @@ void main() {
   }
 
   group('TaskCard', () {
-    testWidgets('renders pending state cleanly and triggers onToggle with >= 48x48 tap target',
-        (WidgetTester tester) async {
-      var toggleCount = 0;
+    testWidgets(
+      'renders pending state cleanly and triggers onToggle with >= 48x48 tap target',
+      (WidgetTester tester) async {
+        var toggleCount = 0;
 
-      await tester.pumpWidget(
-        wrapAtWidth(
-          theme: AppTheme.light,
-          child: TaskCard(
-            title: 'Morning Sunlight Walk',
-            pathwayLabel: 'Circadian Reset',
-            durationMinutes: 15,
-            reminderTime: '7:30 AM',
-            isCompleted: false,
-            isSkipped: false,
-            onToggle: () => toggleCount++,
+        await tester.pumpWidget(
+          wrapAtWidth(
+            theme: AppTheme.light,
+            child: TaskCard(
+              title: 'Morning Sunlight Walk',
+              pathwayLabel: 'Circadian Reset',
+              durationMinutes: 15,
+              reminderTime: '7:30 AM',
+              isCompleted: false,
+              isSkipped: false,
+              onToggle: () => toggleCount++,
+            ),
           ),
-        ),
-      );
-      await tester.pumpAndSettle();
+        );
+        await tester.pumpAndSettle();
 
-      expect(find.text('Morning Sunlight Walk'), findsOneWidget);
-      expect(find.text('Circadian Reset'), findsOneWidget);
-      expect(find.text('15 min'), findsOneWidget);
-      expect(find.text('7:30 AM'), findsOneWidget);
-      expect(find.text('Completed'), findsNothing);
-      expect(find.text('Skipped'), findsNothing);
+        expect(find.text('Morning Sunlight Walk'), findsOneWidget);
+        expect(find.text('Circadian Reset'), findsOneWidget);
+        expect(find.text('15 min'), findsOneWidget);
+        expect(find.text('7:30 AM'), findsOneWidget);
+        expect(find.text('Completed'), findsNothing);
+        expect(find.text('Skipped'), findsNothing);
 
-      final toggleFinder = find.byKey(const Key('task_card_toggle'));
-      expect(toggleFinder, findsOneWidget);
+        final toggleFinder = find.byKey(const Key('task_card_toggle'));
+        expect(toggleFinder, findsOneWidget);
 
-      final toggleSize = tester.getSize(toggleFinder);
-      expect(toggleSize.width, greaterThanOrEqualTo(48));
-      expect(toggleSize.height, greaterThanOrEqualTo(48));
+        final toggleSize = tester.getSize(toggleFinder);
+        expect(toggleSize.width, greaterThanOrEqualTo(48));
+        expect(toggleSize.height, greaterThanOrEqualTo(48));
 
-      await tester.tap(toggleFinder);
-      await tester.pump();
-      expect(toggleCount, 1);
-      expect(tester.takeException(), isNull);
-    });
+        await tester.tap(toggleFinder);
+        await tester.pump();
+        expect(toggleCount, 1);
+        expect(tester.takeException(), isNull);
+      },
+    );
 
-    testWidgets('renders completed state with check icon and strikethrough title',
-        (WidgetTester tester) async {
-      await tester.pumpWidget(
-        wrapAtWidth(
-          theme: AppTheme.light,
-          child: const TaskCard(
-            title: 'Hydration Check-In',
-            pathwayLabel: 'Hydration Mastery',
-            durationMinutes: 5,
-            reminderTime: '9:00 AM',
-            isCompleted: true,
-            isSkipped: false,
+    testWidgets(
+      'renders completed state with check icon and strikethrough title',
+      (WidgetTester tester) async {
+        await tester.pumpWidget(
+          wrapAtWidth(
+            theme: AppTheme.light,
+            child: const TaskCard(
+              title: 'Hydration Check-In',
+              pathwayLabel: 'Hydration Mastery',
+              durationMinutes: 5,
+              reminderTime: '9:00 AM',
+              isCompleted: true,
+              isSkipped: false,
+            ),
           ),
-        ),
-      );
-      await tester.pumpAndSettle();
+        );
+        await tester.pumpAndSettle();
 
-      expect(find.text('Hydration Check-In'), findsOneWidget);
-      expect(find.text('Completed'), findsOneWidget);
-      expect(find.byIcon(Icons.check_rounded), findsOneWidget);
+        expect(find.text('Hydration Check-In'), findsOneWidget);
+        expect(find.text('Completed'), findsOneWidget);
+        expect(find.byIcon(Icons.check_rounded), findsOneWidget);
 
-      final titleWidget = tester.widget<Text>(find.text('Hydration Check-In'));
-      expect(titleWidget.style?.decoration, TextDecoration.lineThrough);
-      expect(tester.takeException(), isNull);
-    });
+        final titleWidget = tester.widget<Text>(
+          find.text('Hydration Check-In'),
+        );
+        expect(titleWidget.style?.decoration, TextDecoration.lineThrough);
+        expect(tester.takeException(), isNull);
+      },
+    );
 
-    testWidgets('renders skipped state cleanly with skip icon and badge',
-        (WidgetTester tester) async {
+    testWidgets('renders skipped state cleanly with skip icon and badge', (
+      WidgetTester tester,
+    ) async {
       await tester.pumpWidget(
         wrapAtWidth(
           theme: AppTheme.light,
@@ -118,8 +122,9 @@ void main() {
       expect(tester.takeException(), isNull);
     });
 
-    testWidgets('has zero overflow at 360px width in Light and Dark modes',
-        (WidgetTester tester) async {
+    testWidgets('has zero overflow at 360px width in Light and Dark modes', (
+      WidgetTester tester,
+    ) async {
       tester.view.physicalSize = const Size(360, 800);
       tester.view.devicePixelRatio = 1.0;
       addTearDown(tester.view.reset);
@@ -170,70 +175,77 @@ void main() {
   });
 
   group('StreakPill', () {
-    testWidgets('renders flame icon and formatted streak days at 360px in Light and Dark modes',
-        (WidgetTester tester) async {
-      tester.view.physicalSize = const Size(360, 800);
-      tester.view.devicePixelRatio = 1.0;
-      addTearDown(tester.view.reset);
+    testWidgets(
+      'renders flame icon and formatted streak days at 360px in Light and Dark modes',
+      (WidgetTester tester) async {
+        tester.view.physicalSize = const Size(360, 800);
+        tester.view.devicePixelRatio = 1.0;
+        addTearDown(tester.view.reset);
 
-      for (final theme in [AppTheme.light, AppTheme.dark]) {
-        await tester.pumpWidget(
-          wrapAtWidth(
-            theme: theme,
-            child: const Center(child: StreakPill(streakDays: 5)),
-          ),
-        );
-        await tester.pumpAndSettle();
+        for (final theme in [AppTheme.light, AppTheme.dark]) {
+          await tester.pumpWidget(
+            wrapAtWidth(
+              theme: theme,
+              child: const Center(child: StreakPill(streakDays: 5)),
+            ),
+          );
+          await tester.pumpAndSettle();
 
-        expect(find.byIcon(Icons.local_fire_department_rounded), findsOneWidget);
-        expect(find.text('5 Day Streak'), findsOneWidget);
-        expect(tester.takeException(), isNull);
-      }
-    });
+          expect(
+            find.byIcon(Icons.local_fire_department_rounded),
+            findsOneWidget,
+          );
+          expect(find.text('5 Day Streak'), findsOneWidget);
+          expect(tester.takeException(), isNull);
+        }
+      },
+    );
   });
 
   group('SplashScreen', () {
-    testWidgets('renders branding, tagline, and transitions to /dashboard after 1.2s',
-        (WidgetTester tester) async {
-      tester.view.physicalSize = const Size(360, 800);
-      tester.view.devicePixelRatio = 1.0;
-      addTearDown(tester.view.reset);
+    testWidgets(
+      'renders branding, tagline, and transitions to /dashboard after 1.2s',
+      (WidgetTester tester) async {
+        tester.view.physicalSize = const Size(360, 800);
+        tester.view.devicePixelRatio = 1.0;
+        addTearDown(tester.view.reset);
 
-      final router = GoRouter(
-        initialLocation: '/splash',
-        routes: [
-          GoRoute(
-            path: '/splash',
-            builder: (context, state) => const SplashScreen(),
-          ),
-          GoRoute(
-            path: '/dashboard',
-            builder: (context, state) => const Scaffold(
-              body: Center(child: Text('Dashboard Destination')),
+        final router = GoRouter(
+          initialLocation: '/splash',
+          routes: [
+            GoRoute(
+              path: '/splash',
+              builder: (context, state) => const SplashScreen(),
             ),
+            GoRoute(
+              path: '/dashboard',
+              builder: (context, state) => const Scaffold(
+                body: Center(child: Text('Dashboard Destination')),
+              ),
+            ),
+          ],
+        );
+        addTearDown(router.dispose);
+
+        await tester.pumpWidget(
+          MaterialApp.router(
+            theme: AppTheme.light,
+            darkTheme: AppTheme.dark,
+            routerConfig: router,
           ),
-        ],
-      );
-      addTearDown(router.dispose);
+        );
+        await tester.pump(const Duration(milliseconds: 300));
 
-      await tester.pumpWidget(
-        MaterialApp.router(
-          theme: AppTheme.light,
-          darkTheme: AppTheme.dark,
-          routerConfig: router,
-        ),
-      );
-      await tester.pump(const Duration(milliseconds: 300));
+        expect(find.text('BloomPath'), findsOneWidget);
+        expect(find.text('Every step, a quiet becoming'), findsOneWidget);
+        expect(find.text('Dashboard Destination'), findsNothing);
 
-      expect(find.text('BloomPath'), findsOneWidget);
-      expect(find.text('Every step, a quiet becoming'), findsOneWidget);
-      expect(find.text('Dashboard Destination'), findsNothing);
+        await tester.pump(const Duration(milliseconds: 1000));
+        await tester.pumpAndSettle();
 
-      await tester.pump(const Duration(milliseconds: 1000));
-      await tester.pumpAndSettle();
-
-      expect(find.text('Dashboard Destination'), findsOneWidget);
-      expect(tester.takeException(), isNull);
-    });
+        expect(find.text('Dashboard Destination'), findsOneWidget);
+        expect(tester.takeException(), isNull);
+      },
+    );
   });
 }
